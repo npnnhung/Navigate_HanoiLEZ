@@ -1,19 +1,15 @@
-# Hanoi Traffic Policy Explorer – prototype v1
+# Navigate Hanoi LEZ — Policy Explorer v2
 
-## Đưa lên GitHub Pages
-1. Giải nén ZIP. Kiểm tra dữ liệu trước khi đưa lên repository Public.
-2. Tạo repository `hanoi-policy-map`. Upload 4 file `index.html`, `app.js`, `policy-data.json`, `geometry.geojson` vào thư mục gốc, không upload nguyên file ZIP. Commit changes.
-3. Settings > Pages > Build and deployment > Source: Deploy from a branch > main > /(root) > Save. Mở Visit site sau khi build thành công.
-4. Không cần API key. Leaflet được tải từ unpkg, bản đồ nền từ OpenStreetMap. Nếu dùng công khai với lưu lượng lớn, lựa chọn nhà cung cấp tile phù hợp và tuân thủ điều khoản OSM.
+Bản nghiên cứu dựa trên `Nội dung.docx`, không phải ứng dụng chỉ dẫn lưu thông. Không suy luận phương tiện được phép đi vào vùng chỉ từ màu bản đồ. Hình học lấy từ bộ KML tham chiếu v1; chưa có polygon 2013/2020 và phần lớn tuyến ngoại lệ chưa có tọa độ. Các tuyến trùng phạm vi được tái sử dụng tham chiếu, không có xác nhận lịch sử. LEZ chưa đủ thông tin trong Word để tự động tính tiêu chí khí thải/nhiên liệu. Phố đi bộ và xe trên 16 chỗ là lớp tham chiếu riêng, không được tính tự động vào bộ lọc xe tải.
 
-## Xem trên máy trước khi công bố
-Trong thư mục giải nén, chạy `python3 -m http.server 8000`, mở `http://localhost:8000`. Không mở trực tiếp index.html (fetch có thể bị trình duyệt chặn). Cần kết nối internet để tải Leaflet và bản đồ nền.
+## Cập nhật GitHub Pages hiện có
+1. Giải nén ZIP. Upload **4 file** `index.html`, `app.js`, `policy-data.json`, `geometry.geojson` vào root của repository `Navigate_HanoiLEZ`, thay thế file cùng tên. Commit cùng một lần. Không upload nguyên ZIP, không thay đổi cấu hình Pages, giữ `.nojekyll` hiện có.
+2. Khi Actions báo thành công, mở trang GitHub Pages và tải lại không dùng cache (Cmd+Shift+R).
+3. Excel là file quản trị; không cần upload lên repo công khai. Lưu `export_data.py` trên máy để cập nhật JSON sau này. Dùng `python3 export_data.py Hanoi_Policy_Map_Input_v2.xlsx policy-data.json` (Python 3, không cần cài thêm gói). Dùng ngày dạng văn bản YYYY-MM-DD; các ngưỡng khối lượng phải là số, các cờ inclusive phải là boolean TRUE/FALSE. Không chỉnh sửa tên sheet/cột/ID. `geometry.geojson` cập nhật riêng, id phải trùng geometry_id trong SPATIAL.
+4. Thử loại xe tải thông dụng 1.800 kg lúc 08:00 và chọn các thời kỳ; QĐ06/QĐ24/QĐ01 = hạn chế, QĐ52 = cần chấp thuận. Thử 1.400 kg lúc 10:00 để thấy thay đổi từ 2020. Đúng 1.500 kg năm 2020 = cần xác minh. Không suy diễn các kết quả này thành quyết định lưu thông.
 
-## Cập nhật
-Lưu Excel theo cấu trúc v1; giữ các ID và ngày ISO ở dạng text. Chạy `python3 export_data.py /path/to/Hanoi_Policy_Map_Data_Model_v1.xlsx policy-data.json`. Thay file JSON trên GitHub. Khi cập nhật GeoJSON, giữ properties.feature_id khớp FEATURES và tên file geometry.geojson. Không tự tạo hình học cho các đối tượng thiếu. Công cụ xuất JSON không thay thế rà soát chất lượng dữ liệu.
+## Kiểm thử
+`node test_engine.js` chạy 24 ca tính quy tắc, 9 ca biên ngày và 2 ca phân cấp thẩm quyền. `test-results.json` chứa kết quả 24 ca chính. Không cần upload test files để chạy website. Bộ lọc chỉ thực thi nhóm xe tải thông dụng, pickup/VAN, quá khổ; các nhóm chuyên dùng, khách, khác đọc qua danh mục.
 
-## Giới hạn prototype
-- Chỉ hiển thị hình học hiện có, 103/151 đối tượng; trong đó vùng LEZ, vùng 2020 và phạm vi 5014 chưa có polygon. Tất cả hình học gốc là tham chiếu.
-- Lọc danh mục rule theo ngày, giờ, loại phương tiện, nhiên liệu, số chỗ, khối lượng và các điều kiện nhập. Khi thiếu dữ liệu, trả kết quả có thể liên quan; không tính quyền lưu thông. Không tự miễn quy định theo ngoại lệ; quan hệ rule chỉ hiển thị để đối chiếu.
-- Chọn đối tượng trên bản đồ chỉ lọc liên kết trực tiếp SCOPE_MEMBERS INCLUDE. Chưa có giao cắt GIS, snap đường, kiểm tra hướng/làn, áp dụng EXCLUDE hình học, giải quyết xung đột, phân tích tuyến hành trình. Bật/tắt lớp bản đồ độc lập với bộ lọc quy định, nhằm tránh nhầm với kết quả pháp lý đã kiểm chứng.
-- Không dùng làm bản đồ chỉ dẫn giao thông. Trước khi công bố chính thức cần xác minh văn bản, hiệu lực, thực thi, tọa độ, ngoại lệ, nguồn và giấy phép dữ liệu; triển khai kiểm thử các tình huống trong Excel. Không upload dữ liệu cá nhân hoặc thông tin nội bộ vào repo public.
+## Hoàn thiện hình học
+Từ hai bản đồ My Maps trong Word: menu 3 chấm cạnh tên bản đồ > Export to KML/KMZ > chọn toàn bộ bản đồ, lưu KML/KMZ. Gửi hai file xuất; cần xác định tên lớp/tuyến và các giai đoạn trước khi ghép vào SPATIAL. Không cần mở quyền công khai bản đồ riêng tư. Các ranh giới được số hóa từ nguồn chính thức cần kiểm tra và xác minh trước công bố.

@@ -1,40 +1,46 @@
-"""Export the existing v1 workbook to JSON (Python 3, no dependencies).
-Dates in this model must be stored as ISO text YYYY-MM-DD. IDs must be text.
-"""
-import sys, json, zipfile, re, posixpath
+"""Export the v2 workbook to JSON; Python 3 standard library only."""
+import sys,json,re,zipfile,xml.etree.ElementTree as E,posixpath
 from pathlib import Path
-from xml.etree import ElementTree as ET
-NS={'m':'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
-TABLES='DOCUMENTS FEATURES SCOPES SCOPE_MEMBERS SELECTORS CONDITIONS VEHICLE_FIELDS SCHEDULES TIME_WINDOWS RULES EXCEPTIONS RULE_LINKS LAYERS LAYER_FEATURES CODES'.split()
-def read_xlsx(path):
-    with zipfile.ZipFile(path) as z:
-        ss=[]
-        if 'xl/sharedStrings.xml' in z.namelist():
-            ss=[''.join(t.text or '' for t in x.findall('.//m:t',NS)) for x in ET.fromstring(z.read('xl/sharedStrings.xml'))]
-        rels={x.attrib['Id']:x.attrib['Target'] for x in ET.fromstring(z.read('xl/_rels/workbook.xml.rels'))}
-        data={}
-        for s in ET.fromstring(z.read('xl/workbook.xml')).find('m:sheets',NS):
-            name=s.attrib['name']
-            if name not in TABLES: continue
-            target=rels[s.attrib['{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id']]
-            target=target.lstrip('/') if target.startswith('/') else posixpath.normpath(posixpath.join('xl',target))
-            rows=[]
-            for row in ET.fromstring(z.read(target)).find('m:sheetData',NS):
-                vals={}
-                for c in row:
-                    v=c.find('m:v',NS); kind=c.attrib.get('t'); val=v.text or '' if v is not None else ''
-                    if kind=='s': val=ss[int(val)]
-                    elif kind=='inlineStr': val=''.join(t.text or '' for t in c.findall('.//m:t',NS))
-                    vals[re.match('[A-Z]+',c.attrib['r'])[0]]=val
-                rows.append(vals)
-            data[name]=[{v:r.get(k,'') for k,v in rows[0].items() if v} for r in rows[1:] if any(r.values())]
-        missing=set(TABLES)-set(data)
-        if missing: raise ValueError('Missing sheets: '+str(missing))
-        for r in data['RULES']:
-            for k in ['valid_from','valid_to_excl']:
-                if r[k] and not re.fullmatch(r'\d{4}-\d{2}-\d{2}',r[k]): raise ValueError(f'{r["rule_id"]}: {k} must be ISO date text')
-        return data
+NS={'s':'http://schemas.openxmlformats.org/spreadsheetml/2006/main','r':'http://schemas.openxmlformats.org/officeDocument/2006/relationships'}
+SHEETS=['PERIODS','TRUCK_RULES','POLICY_CATALOG','SPATIAL','LOCAL_POLICIES','DOCUMENTS','QA_NOTES']
+def export(src):
+ with zipfile.ZipFile(src) as z:
+  wb=E.fromstring(z.read('xl/workbook.xml'));rels=E.fromstring(z.read('xl/_rels/workbook.xml.rels'));relmap={r.get('Id'):r.get('Target') for r in rels}; shared=[]
+  if 'xl/sharedStrings.xml' in z.namelist():
+   shared=[''.join(t.text or '' for t in si.findall('.//s:t',NS)) for si in E.fromstring(z.read('xl/sharedStrings.xml')).findall('s:si',NS)]
+  def val(c):
+   t=c.get('t'); v=c.find('s:v',NS); text=v.text if v is not None else None
+   if t=='inlineStr':return ''.join(x.text or '' for x in c.findall('.//s:t',NS))
+   if text is None:return None
+   if t=='s':return shared[int(text)]
+   if t=='b':return text=='1'
+   if t in ('str','e','d'):return text
+   try:return int(text)
+   except ValueError:
+    try:return float(text)
+    except ValueError:return text
+  def idx(s):
+   n=0
+   for c in re.match('[A-Z]+',s).group():n=n*26+ord(c)-64
+   return n-1
+  data={}
+  for sh in wb.findall('s:sheets/s:sheet',NS):
+   name=sh.get('name')
+   if name not in SHEETS:continue
+   target=relmap[sh.get('{'+NS['r']+'}id')]; path=target.lstrip('/') if target.startswith('/') else posixpath.normpath('xl/'+target)
+   xml=E.fromstring(z.read(path));rows=[]
+   for row in xml.findall('s:sheetData/s:row',NS):
+    cells={idx(c.get('r')):val(c) for c in row.findall('s:c',NS)}
+    if cells and any(v is not None and v!='' for v in cells.values()):rows.append(cells)
+   head=rows.pop(0);data[name]=[{v:r.get(k) for k,v in head.items() if v} for r in rows]
+   # Normalize optional text cells while retaining null numerical limits.
+   for r in data[name]:
+    for k,v in r.items():
+     if v is None and k not in ('min_kg','max_kg','payload_lt_kg'):r[k]=''
+  if set(data)!=set(SHEETS):raise ValueError('Thiếu sheet v2: '+str(set(SHEETS)-set(data)))
+  ids={r['period_id'] for r in data['PERIODS']}
+  if any(r['period_id'] not in ids for r in data['TRUCK_RULES']):raise ValueError('TRUCK_RULES: period_id không hợp lệ')
+  return data
 if __name__=='__main__':
-    if len(sys.argv)<2: raise SystemExit('Usage: python3 export_data.py workbook.xlsx [policy-data.json]')
-    d=read_xlsx(sys.argv[1]); out=Path(sys.argv[2] if len(sys.argv)>2 else 'policy-data.json')
-    out.write_text(json.dumps(d,ensure_ascii=False,indent=2),encoding='utf-8'); print(f'{out}: {len(d["RULES"])} rules, {len(d["FEATURES"])} features')
+ if len(sys.argv)!=3:sys.exit('Usage: python3 export_data.py input.xlsx policy-data.json')
+ data=export(sys.argv[1]);Path(sys.argv[2]).write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8');print({k:len(v) for k,v in data.items()})

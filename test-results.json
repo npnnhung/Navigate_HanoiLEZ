@@ -1,0 +1,242 @@
+[
+  {
+    "period_id": "P13",
+    "vehicle_kind": "truck",
+    "gross_mass_kg": 1250,
+    "payload_kg": 0,
+    "minute": 480,
+    "expected": "BAN",
+    "actual": "BAN",
+    "pass": "PASS"
+  },
+  {
+    "period_id": "P13",
+    "vehicle_kind": "truck",
+    "gross_mass_kg": 1251,
+    "payload_kg": 0,
+    "minute": 1320,
+    "expected": "PERMIT",
+    "actual": "PERMIT",
+    "pass": "PASS"
+  },
+  {
+    "period_id": "P13",
+    "vehicle_kind": "truck",
+    "gross_mass_kg": 1400,
+    "payload_kg": 0,
+    "minute": 600,
+    "expected": "BAN",
+    "actual": "BAN",
+    "pass": "PASS"
+  },
+  {
+    "period_id": "P20",
+    "vehicle_kind": "truck",
+    "gross_mass_kg": 1400,
+    "payload_kg": 0,
+    "minute": 600,
+    "expected": "OUTSIDE",
+    "actual": "OUTSIDE",
+    "pass": "PASS"
+  },
+  {
+    "period_id": "P20",
+    "vehicle_kind": "truck",
+    "gross_mass_kg": 1500,
+    "payload_kg": 0,
+    "minute": 600,
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "pass": "PASS"
+  },
+  {
+    "period_id": "P20",
+    "vehicle_kind": "truck",
+    "gross_mass_kg": 1501,
+    "payload_kg": 0,
+    "minute": 600,
+    "expected": "BAN",
+    "actual": "BAN",
+    "pass": "PASS"
+  },
+  {
+    "period_id": "P13",
+    "vehicle_kind": "truck",
+    "gross_mass_kg": 1000,
+    "payload_kg": 0,
+    "minute": 975,
+    "expected": "OUTSIDE",
+    "actual": "OUTSIDE",
+    "pass": "PASS"
+  },
+  {
+    "period_id": "P20",
+    "vehicle_kind": "truck",
+    "gross_mass_kg": 1000,
+    "payload_kg": 0,
+    "minute": 975,
+    "expected": "BAN",
+    "actual": "BAN",
+    "pass": "PASS"
+  },
+  {
+    "period_id": "P20",
+    "vehicle_kind": "truck",
+    "gross_mass_kg": 1800,
+    "payload_kg": 0,
+    "minute": 480,
+    "expected": "BAN",
+    "actual": "BAN",
+    "pass": "PASS"
+  },
+  {
+    "period_id": "P01",
+    "vehicle_kind": "truck",
+    "gross_mass_kg": 1800,
+    "payload_kg": 0,
+    "minute": 480,
+    "expected": "BAN",
+    "actual": "BAN",
+    "pass": "PASS"
+  },
+  {
+    "period_id": "P52",
+    "vehicle_kind": "truck",
+    "gross_mass_kg": 1800,
+    "payload_kg": 0,
+    "minute": 480,
+    "expected": "PERMIT",
+    "actual": "PERMIT",
+    "pass": "PASS"
+  },
+  {
+    "period_id": "P52",
+    "vehicle_kind": "truck",
+    "gross_mass_kg": 1800,
+    "payload_kg": 0,
+    "minute": 600,
+    "expected": "OUTSIDE",
+    "actual": "OUTSIDE",
+    "pass": "PASS"
+  },
+  {
+    "period_id": "P52",
+    "vehicle_kind": "truck",
+    "gross_mass_kg": 2000,
+    "payload_kg": 0,
+    "minute": 600,
+    "expected": "PERMIT",
+    "actual": "PERMIT",
+    "pass": "PASS"
+  },
+  {
+    "period_id": "P52",
+    "vehicle_kind": "truck",
+    "gross_mass_kg": 3500,
+    "payload_kg": 0,
+    "minute": 1260,
+    "expected": "OUTSIDE",
+    "actual": "OUTSIDE",
+    "pass": "PASS"
+  },
+  {
+    "period_id": "P52",
+    "vehicle_kind": "truck",
+    "gross_mass_kg": 10000,
+    "payload_kg": 0,
+    "minute": 359,
+    "expected": "OUTSIDE",
+    "actual": "OUTSIDE",
+    "pass": "PASS"
+  },
+  {
+    "period_id": "P52",
+    "vehicle_kind": "truck",
+    "gross_mass_kg": 10000,
+    "payload_kg": 0,
+    "minute": 360,
+    "expected": "PERMIT",
+    "actual": "PERMIT",
+    "pass": "PASS"
+  },
+  {
+    "period_id": "P52",
+    "vehicle_kind": "truck",
+    "gross_mass_kg": 1800,
+    "payload_kg": 0,
+    "minute": 540,
+    "expected": "OUTSIDE",
+    "actual": "OUTSIDE",
+    "pass": "PASS"
+  },
+  {
+    "period_id": "P52",
+    "vehicle_kind": "truck",
+    "gross_mass_kg": 1800,
+    "payload_kg": 0,
+    "minute": 1170,
+    "expected": "OUTSIDE",
+    "actual": "OUTSIDE",
+    "pass": "PASS"
+  },
+  {
+    "period_id": "P20",
+    "vehicle_kind": "pickup",
+    "gross_mass_kg": 1200,
+    "payload_kg": 0,
+    "minute": 480,
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "pass": "PASS"
+  },
+  {
+    "period_id": "P52",
+    "vehicle_kind": "pickup",
+    "gross_mass_kg": 3000,
+    "payload_kg": 0,
+    "minute": 480,
+    "expected": "OUTSIDE",
+    "actual": "OUTSIDE",
+    "pass": "PASS"
+  },
+  {
+    "period_id": "P20",
+    "vehicle_kind": "van",
+    "gross_mass_kg": 1200,
+    "payload_kg": 949,
+    "minute": 480,
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "pass": "PASS"
+  },
+  {
+    "period_id": "P20",
+    "vehicle_kind": "van",
+    "gross_mass_kg": 1200,
+    "payload_kg": 950,
+    "minute": 480,
+    "expected": "BAN",
+    "actual": "BAN",
+    "pass": "PASS"
+  },
+  {
+    "period_id": "P52",
+    "vehicle_kind": "oversize",
+    "gross_mass_kg": 0,
+    "payload_kg": 0,
+    "minute": 480,
+    "expected": "PERMIT",
+    "actual": "PERMIT",
+    "pass": "PASS"
+  },
+  {
+    "period_id": "P52",
+    "vehicle_kind": "truck",
+    "gross_mass_kg": -1,
+    "payload_kg": 0,
+    "minute": 480,
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "pass": "PASS"
+  }
+]
